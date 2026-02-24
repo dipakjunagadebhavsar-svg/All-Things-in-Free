@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Resource Directory</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .cat-btn {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .cat-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #0f172a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--surface-hover);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .icon {
+            font-size: 2rem;
+            background-color: rgba(255,255,255,0.05);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+        }
+
+        .title-area {
+            flex: 1;
+            min-width: 0; /* allows truncation */
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .url-link {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.2s;
+            word-break: break-all;
+        }
+
+        .url-link:hover {
+            background-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .url-text {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Resource Vault</h1>
+        <p class="subtitle">All Things In Free • Visualized</p>
+        
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search resources, URLs, or descriptions...">
+            <div class="categories" id="categoryContainer">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </header>
+
+    <main class="grid" id="gridContainer">
+        <!-- Cards injected here -->
+    </main>
+
+    <script>
+        const rawData = [
+            { cat: 'Movies & Series', title: 'Lord King HDhub4u', url: 'https://new1.hdhub4u.fo/', note: 'Watch Movie Webseries In 4k 1080 quality', icon: '🍿' },
+            { cat: 'Movies & Series', title: '4K HD Hub', url: 'https://4khdhub.dad/', note: 'For 4K Quality', icon: '🎞️' },
+            { cat: 'Movies & Series', title: 'Flixer', url: 'http://flixer.sh', note: 'Streaming site', icon: '🎬' },
+            { cat: 'Movies & Series', title: 'Katworld', url: 'https://katworld.net', note: 'Movies and more', icon: '🎥' },
+            { cat: 'Movies & Series', title: 'Moonflix', url: 'https://moonflix.net/', note: 'Netflix Clone Free', icon: '🌙' },
+            { cat: 'Movies & Series', title: 'Bollyflix', url: 'https://bollyflix.do/', note: 'Bollywood and Hollywood', icon: '⭐' },
+            { cat: 'Movies & Series', title: 'Filmyzilla', url: 'https://filmyzilla1.top/', note: 'Filmyzilla official', icon: '🦖' },
+            { cat: 'Movies & Series', title: 'ZonaMovies4u', url: 'https://zonamovies4u.com/', note: 'Movie Zone', icon: '🎟️' },
+            { cat: 'Movies & Series', title: 'Bolly4u', url: 'https://bolly4u.bible/', note: 'Dual Audio & Hindi Dubbed', icon: '🗣️' },
+            { cat: 'Movies & Series', title: 'Filmyxxx', url: 'https://filmyxxx.top/', note: 'Movie streams', icon: '📽️' },
+            { cat: 'Movies & Series', title: 'Filmyfiy', url: 'https://www.filmyfiy.mov/', note: 'Watch latest releases', icon: '🍿' },
+            { cat: 'Movies & Series', title: 'Netmirror', url: 'https://netmirror.gg/', note: 'Netflix Clone Android+iOS+Web', icon: '📱' },
+            { cat: 'Movies & Series', title: 'Bolly2tolly', url: 'https://bolly2tolly.dev/', note: 'Watch All Movies and TV Shows', icon: '📺' },
+            { cat: 'Movies & Series', title: 'HDMovie2', url: 'https://hdmovie2.paris/', note: 'HD Movies', icon: '🎬' },
+            { cat: 'Movies & Series', title: '123Movies', url: 'Search on Google', note: 'Popular index (Requires Search)', icon: '🔍' },
+            { cat: 'Movies & Series', title: 'Vegamovies', url: 'https://vegamovies.career/', note: 'Vegamovies primary', icon: '☄️' },
+            { cat: 'Movies & Series', title: 'Vegamovies 2.0', url: 'https://vegas-big.com/', note: 'Vegamovies alternate', icon: '🌠' },
+            { cat: 'Movies & Series', title: 'Movies Drive', url: 'https://moviedrivebd.com/', note: 'Drive links for movies', icon: '☁️' },
+            { cat: 'Movies & Series', title: 'Screenify', url: 'https://screenify.fun/', note: 'Watch from Netflix & Prime Video', icon: '💻' },
+
+            { cat: 'Anime', title: 'SubDubAnime', url: 'http://subdubanime.site', note: 'Subbed and Dubbed Anime', icon: '⛩️' },
+            { cat: 'Anime', title: 'AnimeSalt', url: 'https://animesalt.top/', note: 'Download Indian Cartoon and Anime in Hindi', icon: '🦊' },
+
+            { cat: 'Music', title: 'Downloadming', url: 'https://downloadming.in/', note: 'Download All Songs In MP3 320kbps', icon: '🎵' },
+            { cat: 'Music', title: 'Pagalworldi', url: 'https://pagalworldi.com.co/', note: 'MP3 320kbps quality', icon: '🎶' },
+            { cat: 'Music', title: 'Djpunjab', url: 'https://djpunjab.is/', note: 'Punjabi Songs MP3 320kbps', icon: '🎛️' },
+            { cat: 'Music', title: 'Music Djpunjab', url: 'https://music.djpunjab.pro/', note: 'Pro version MP3s', icon: '🎧' },
+            { cat: 'Music', title: 'SongsPK', url: 'https://songspk.com.se/', note: 'Classic MP3 platform', icon: '💿' },
+            { cat: 'Music', title: 'Koshalworld', url: 'https://koshalworld.com/', note: 'MP3 320kbps', icon: '🎼' },
+
+            { cat: 'APKs & Apps', title: 'Upload APK', url: 'http://upload-apk.com', note: 'Upload And Store Apk / Xapks', icon: '📦' },
+
+            { cat: 'Editing & VFX', title: 'CGHeven', url: 'https://cgheven.com/', note: 'VFX resources', icon: '✨' },
+            { cat: 'Editing & VFX', title: 'Ronin FX Twixtors', url: 'https://www.roninfxtwixtors.com/', note: 'Free Movie Clips and Cars Clips', icon: '✂️' },
+            { cat: 'Editing & VFX', title: 'HD Twixtor', url: 'https://hdtwixtor.com/', note: 'High quality clips for editing', icon: '🎬' },
+            { cat: 'Editing & VFX', title: 'Pixabay', url: 'https://pixabay.com/', note: 'Royalty-free stock media', icon: '🖼️' },
+            { cat: 'Editing & VFX', title: 'Pexels', url: 'https://www.pexels.com/', note: 'Free stock photos & videos', icon: '📷' },
+            { cat: 'Editing & VFX', title: 'Vidsplay', url: 'https://www.vidsplay.com/', note: 'Free stock video footage', icon: '📹' },
+
+            { cat: 'General Tools', title: 'Vert', url: 'https://vert.sh/', note: 'Free File Converter', icon: '🔄' },
+            { cat: 'General Tools', title: 'DeDigger', url: 'https://www.dedigger.com/', note: 'Find public files in Google Drive', icon: '🕵️‍♂️' },
+            { cat: 'General Tools', title: '1337x (TW)', url: 'https://www.1337x.tw/', note: 'Torrent Directory', icon: '🧲' },
+            { cat: 'General Tools', title: '1337x (Pro)', url: 'https://1337x.pro/', note: 'Download All Things From Torrent', icon: '🧲' },
+            { cat: 'General Tools', title: 'Internet Archive', url: 'https://www.archive.org', note: 'Find Anything here', icon: '🏛️' },
+            { cat: 'General Tools', title: 'OpenDirectory Finder', url: 'https://ewasion.github.io/opendirectory-finder/', note: 'OpenDirectoryDownloader', icon: '📂' },
+            { cat: 'General Tools', title: 'FilePursuit', url: 'https://filepursuit.theproxy.ws/', note: 'Find Anything file search', icon: '🌐' },
+            { cat: 'General Tools', title: 'SEO Studio Tools', url: 'https://seostudio.tools/', note: 'SEO Utilities', icon: '📈' },
+            { cat: 'General Tools', title: 'DesignArena AI', url: 'https://www.designarena.ai/agent-runner/cf81d9e6-d6c6-4b05-b9ab-3721f9322e5c', note: 'Agent Runner', icon: '🤖' }
+        ];
+
+        let activeCategory = 'All';
+        let searchQuery = '';
+
+        const gridContainer = document.getElementById('gridContainer');
+        const categoryContainer = document.getElementById('categoryContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        function init() {
+            renderCategories();
+            renderGrid();
+            
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase();
+                renderGrid();
+            });
+        }
+
+        function renderCategories() {
+            const categories = ['All', ...new Set(rawData.map(item => item.cat))];
+            
+            categoryContainer.innerHTML = categories.map(cat => 
+                `<button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+            ).join('');
+        }
+
+        window.setCategory = function(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const filteredData = rawData.filter(item => {
+                const matchesCategory = activeCategory === 'All' || item.cat === activeCategory;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery) || 
+                                      item.note.toLowerCase().includes(searchQuery) ||
+                                      item.url.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filteredData.length === 0) {
+                gridContainer.innerHTML = `<div class="empty-state">No resources found matching your criteria. 🌵</div>`;
+                return;
+            }
+
+            gridContainer.innerHTML = filteredData.map((item, index) => {
+                // Determine if URL is an actual link or instructions
+                const isLink = item.url.startsWith('http') || item.url.includes('.com') || item.url.includes('.org');
+                const linkHTML = isLink 
+                    ? `<a href="${item.url.startsWith('http') ? item.url : 'http://' + item.url}" target="_blank" rel="noopener noreferrer" class="url-link" title="${item.url}">Visit Link ↗</a>`
+                    : `<span class="url-text">${item.url}</span>`;
+
+                return `
+                    <div class="card" style="animation-delay: ${index * 0.02}s">
+                        <div class="card-header">
+                            <div class="icon">${item.icon}</div>
+                            <div class="title-area">
+                                <div class="category-tag">${item.cat}</div>
+                                <div class="title" title="${item.title}">${item.title}</div>
+                            </div>
+                        </div>
+                        <div class="note">${item.note || '<em>No description provided</em>'}</div>
+                        ${linkHTML}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
